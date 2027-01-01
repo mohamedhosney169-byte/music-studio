@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08080f">
+<title>استوديو الموسيقى</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#08080f;color:#eaeaf2;min-height:100vh;line-height:1.6;
+  font-family:"Noto Kufi Arabic","Cairo","Tajawal","Segoe UI",Tahoma,"Geeza Pro",sans-serif;
+  background-image:
+    radial-gradient(900px 520px at 85% -10%, rgba(124,72,255,.38), transparent 62%),
+    radial-gradient(700px 420px at 8% 6%, rgba(255,60,140,.18), transparent 62%),
+    radial-gradient(680px 520px at 50% 112%, rgba(0,200,255,.12), transparent 62%);
+  background-attachment:fixed}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 56px}
+.hero{text-align:center;padding:10px 0 18px}
+.logo{width:54px;height:54px;border-radius:17px;margin:0 auto 10px;display:grid;place-items:center;font-size:26px;
+  background:linear-gradient(140deg,#8b5cff,#ff3d8b);box-shadow:0 10px 30px rgba(139,92,255,.4)}
+.hero h1{margin:0;font-size:25px}
+.hero p.sub{margin:8px auto 0;max-width:520px;color:#9aa0b4;font-size:13px}
+.card{background:rgba(19,19,30,.78);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:16px;
+  margin-bottom:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+.lbl{font-size:13px;color:#a9aec2;margin:14px 0 8px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.lbl:first-child{margin-top:0}
+.mini2{border:1px solid rgba(139,92,255,.45);background:rgba(139,92,255,.14);color:#d9d2ff;border-radius:10px;
+  padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+textarea{width:100%;min-height:130px;resize:vertical;background:#0e0e18;color:#eef0f8;border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.9;font-family:inherit}
+textarea::placeholder{color:#5f6478}
+textarea:focus{outline:none;border-color:rgba(139,92,255,.7);box-shadow:0 0 0 3px rgba(139,92,255,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(255,255,255,.12);background:#111120;color:#cfd3e2;border-radius:999px;padding:9px 15px;
+  font-size:13px;cursor:pointer;transition:.16s;font-weight:700;font-family:inherit}
+.chip.on{background:linear-gradient(140deg,#8b5cff,#ff3d8b);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(139,92,255,.32)}
+.big{width:100%;margin-top:16px;border:0;border-radius:16px;padding:18px;font-size:18px;font-weight:800;color:#fff;
+  cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#8b5cff,#ff3d8b);box-shadow:0 14px 34px rgba(160,70,255,.38)}
+.big:disabled{opacity:.6}
+.switch{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:13px;color:#a9aec2}
+.switch input{width:18px;height:18px;accent-color:#8b5cff}
+.status{min-height:22px;text-align:center;font-size:13px;color:#9aa0b4;margin-top:10px}
+.status.err{color:#ff9b9b}
+.cardHead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.cardHead h2{margin:0;font-size:16.5px}
+.meta{font-size:11.5px;color:#8b90a5}
+.outHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.songTitle{font-size:16px;font-weight:800}
+.play{width:56px;height:56px;flex:0 0 56px;border-radius:50%;border:0;cursor:pointer;font-size:19px;color:#fff;
+  background:linear-gradient(140deg,#8b5cff,#ff3d8b);box-shadow:0 10px 26px rgba(160,70,255,.42)}
+.wave{width:100%;height:92px;display:block;margin:12px 0 4px;border-radius:12px;background:#0c0c16}
+.timebar{display:flex;justify-content:space-between;font-size:12px;color:#8b90a5;direction:ltr}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.btn{flex:1 1 130px;border:1px solid rgba(255,255,255,.14);background:#141422;color:#e8eaf4;border-radius:13px;
+  padding:12px 10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.songs{display:flex;flex-direction:column;gap:9px}
+.song{display:flex;align-items:center;gap:11px;background:#101020;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px 12px}
+.song .nm{flex:1;min-width:0}
+.song .nm b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song .nm span{font-size:11px;color:#8b90a5}
+.mini{width:38px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:#181828;
+  color:#dfe2ee;font-size:14px;cursor:pointer;font-family:inherit}
+.empty{color:#7d8298;font-size:13px;text-align:center;padding:14px 0}
+.foot{color:#6f7488;font-size:11px;text-align:center;line-height:1.9;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="logo">♪</div>
+    <h1>استوديو الموسيقى</h1>
+    <p class="sub">اكتب كلام الأغنية، اختار الستايل، ودوس زرار واحد. الأغنية بتتولد جوه المتصفح — وتقدر تنزّلها WAV.</p>
+  </header>
+
+  <section class="card">
+    <div class="lbl"><span>كلام الأغنية</span><button class="mini2" id="suggBtn">اقترح كلام</button></div>
+    <textarea id="lyrics" placeholder="اكتب كلام الأغنية هنا... أو دوس «اقترح كلام» وهتلاقي كلام جاهز تعدّل عليه"></textarea>
+
+    <div class="lbl"><span>الستايل</span></div>
+    <div class="chips" id="styles"></div>
+
+    <div class="lbl"><span>المزاج</span></div>
+    <div class="chips" id="moods"></div>
+
+    <div class="lbl"><span>المدة</span></div>
+    <div class="chips" id="durs"></div>
+
+    <label class="switch"><input type="checkbox" id="instOnly"> موسيقى بس — من غير نت</label>
+
+    <button id="genBtn" class="big">🎵 اعمل الأغنية</button>
+    <div id="status" class="status"></div>
+  </section>
+
+  <section class="card" id="outCard" hidden>
+    <div class="outHead">
+      <div style="min-width:0">
+        <div id="songTitle" class="songTitle">—</div>
+        <div id="songMeta" class="meta"></div>
+      </div>
+      <button id="playBtn" class="play" aria-label="تشغيل">▶</button>
+    </div>
+    <canvas id="wave" class="wave"></canvas>
+    <div class="timebar"><span id="tNow">0:00</span><span id="tDur">0:00</span></div>
+    <div class="actions">
+      <button id="dlBtn" class="btn">⬇ تنزيل WAV</button>
+      <button id="againBtn" class="btn">🔁 نسخة تانية</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="cardHead"><h2>أغانيك</h2><span id="songsCount" class="meta"></span></div>
+    <div id="songsList" class="songs"></div>
+  </section>
+
+  <footer class="foot">
+    الموسيقى والغنا بيتولدوا في المتصفح (Web Audio) — مفيش سيرفر ولا حساب.<br>
+    الغنا هنا صوت مُصنّع من الكلام نفسه على نغمات اللحن، مش مغني حقيقي.
+  </footer>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var SR=44100;
+
+function hashStr(s){var h=2166136261>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h>>>0;}
+function mulberry32(a){return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),1|t);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};}
+function pick(r,arr){return arr[Math.floor(r()*arr.length)%arr.length];}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+function shuffle(r,arr){var b=arr.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+
+var SCALES={hijaz:[0,1,4,5,7,8,10],bayati:[0,1,3,5,7,8,10],minor:[0,2,3,5,7,8,10],
+ harmonic:[0,2,3,5,7,8,11],major:[0,2,4,5,7,9,11],dorian:[0,2,3,5,7,9,10],penta:[0,3,5,7,10]};
+var SCALE_LABEL={hijaz:'حجاز',bayati:'بياتي',minor:'صغير',harmonic:'هارمونيك',major:'كبير',dorian:'دوريان',penta:'بنتاتونيك'};
+function midiToFreq(m){return 440*Math.pow(2,(m-69)/12);}
+function degToMidi(root,scale,deg){var n=scale.length;var idx=((deg%n)+n)%n;var oct=Math.floor(deg/n);return root+scale[idx]+12*oct;}
+
+var STYLES={
+ mahraganat:{label:'مهرجانات',bpm:142,root:45,type:'triad',scales:['hijaz','harmonic','minor'],
+  progs:[[0,0,5,4],[0,3,5,4],[0,0,3,4]],leadWave:'square',bassWave:'sawtooth',bassCut:700,
+  drums:{kick:'x..x..x.x..x..x.',snare:'....x.......x...',hat:'x.xxx.xxx.xxx.xx'},
+  padLevel:.5,arp:false,swing:0,drive:.18,keys:false,
+  caption:'Arabic mahraganat, heavy bass, darbuka, synth lead, street party energy'},
+ tarab:{label:'طرب',bpm:92,root:43,type:'triad',scales:['hijaz','bayati','harmonic'],
+  progs:[[0,0,3,4],[0,3,0,4],[0,4,3,0]],leadWave:'triangle',bassWave:'triangle',bassCut:520,
+  drums:{kick:'x.......x.......',snare:'',hat:'..x...x...x...x.'},
+  padLevel:.75,arp:false,swing:.05,drive:0,keys:false,
+  caption:'Arabic tarab, orchestral strings, qanun, slow passionate male vocal'},
+ piano:{label:'بيانو هادي',bpm:72,root:48,type:'7',scales:['major','dorian'],
+  progs:[[0,4,5,3],[0,5,3,4],[0,2,5,4]],leadWave:'sine',bassWave:'triangle',bassCut:420,
+  drums:{kick:'x.......x.......',snare:'',hat:'..x...x...x...x.'},
+  padLevel:.55,arp:true,swing:0,drive:0,keys:true,
+  caption:'Soft piano ballad, warm pads, intimate close vocal'},
+ rock:{label:'روك',bpm:124,root:40,type:'power',scales:['minor','penta','dorian'],
+  progs:[[0,0,5,4],[0,3,5,4],[0,5,3,4]],leadWave:'sawtooth',bassWave:'sawtooth',bassCut:900,
+  drums:{kick:'x..x..x.x..x..x.',snare:'....x.......x...',hat:'x.x.x.x.x.x.x.x.'},
+  padLevel:.25,arp:false,swing:0,drive:.55,keys:false,
+  caption:'Rock band, distorted guitars, driving drums, gritty male vocal'},
+ lofi:{label:'لوفاي',bpm:80,root:46,type:'7',scales:['major','dorian','minor'],
+  progs:[[0,5,3,4],[0,3,5,4],[0,4,5,3]],leadWave:'triangle',bassWave:'sine',bassCut:400,
+  drums:{kick:'x......x..x.....',snare:'....x.......x...',hat:'x..x..x..x..x..x'},
+  padLevel:.6,arp:true,swing:.12,drive:.1,keys:true,vinyl:true,
+  caption:'Lofi hip hop, vinyl crackle, mellow keys, soft intimate vocal'},
+ cinematic:{label:'سينمائي',bpm:86,root:41,type:'triad',scales:['harmonic','minor','dorian'],
+  progs:[[0,5,3,4],[0,3,5,4],[0,0,5,4]],leadWave:'triangle',bassWave:'sine',bassCut:320,
+  drums:{kick:'x...............',snare:'',hat:''},
+  padLevel:.95,arp:false,swing:0,drive:0,keys:false,orch:true,
+  caption:'Epic cinematic score, big strings, choir-like vocal, timpani'}
+};
+
+var MOODS={
+ hazin:{label:'حزين',bpm:.9,scales:['minor','harmonic','bayati'],vel:.78,pad:1.35,lead:.9,rootShift:-2,bright:-.28},
+ hamasi:{label:'حماسي',bpm:1.08,vel:1,pad:.8,lead:1.05,rootShift:0,bright:.22},
+ hadi:{label:'هادي',bpm:.86,vel:.62,pad:1.2,lead:.8,rootShift:0,bright:-.32},
+ romantic:{label:'رومانسي',bpm:.95,scales:['major','dorian'],vel:.82,pad:1.15,lead:.95,rootShift:0,bright:.05}
+};
+var RHYTHMS=[[4,4,4,4],[2,2,4,4,4],[3,3,2,4,4],[6,2,4,4],[4,2,2,4,4],[8,4,4],[2,2,2,2,4,4],[4,4,2,2,4]];
+
+var LYR={
+ hazin:['الليل طويل وقلبي مش مرتاح','بفتكرك كل ما الشمس تغيب','في الغرفة صوتي بيرجع ليّا','مش عارف أبدأ منين تاني','الحكاية خلصت وأنا لسه باقي','لو ترجع يوم هقولك كنت فين','الشوارع فاضية والضوء خفيف','وأنا ساكت في حتة منسية'],
+ hamasi:['قوم اتحرك إحنا لسه في الأول','مفيش وقت للحزن النهاردة','ارفع إيدك وسمّعني الصوت','احنا اللي بنعملها مش بنتكلم','كل خطوة بتقربنا للقمة','م الشارع وطلعنا لفوق','اضرب طبلة خلّي الشارع يسمع','م النهاردة مفيش رجوع'],
+ hadi:['هنا الهدوء بيقول كلام','شمس خفيفة على الحيطة','نفس عميق والدنيا ساكنة','مفيش داعي نتكلم كتير','الوقت بيمشي على مهله','قلبي مرتاح ومش مستعجل','سيبها تمشي زي ما هي','كفاية عليّ إنّي هنا'],
+ romantic:['عينيك فيها حاجة بتقول تعال','لو الدنيا تسألني أقول عليك','قرب كمان خليني أشوفك','إيدك في إيدي والطريق طويل','أنا بحبك في كل التفاصيل','خدني معاك لأي مكان','صوتك أحلى من أي أغنية','وانت جنبي مفيش حاجة صعبة']
+};
+var CHOR={
+ hazin:['لو كان في إيدي أرجع تاني','قلبي تعبان ومش بيكلم','أنا مش زعلان أنا بس تايه','خذني معاك أو سيبني هنا'],
+ hamasi:['ارفع الصوت ده وقته','احنا هنا ومفيش خوف','طبلة وباص والدنيا بتدور','يلا بينا يلا بينا'],
+ hadi:['خد نفس وسيب الباقي','كل حاجة بوقتها بتيجي','الدنيا أهدى من كلامنا','أنا هنا وأنا مبسوط'],
+ romantic:['وانت معايا الدنيا بتحلى','قولها تاني أنا سامع','قلبي مفتوح ومفتاحه معاك','أنا هنا ومش هروح']
+};
+
+function suggestLyrics(style,mood,seed){
+ var r=mulberry32(seed||9);
+ var v=shuffle(r,LYR[mood]||LYR.hadi), c=shuffle(r,CHOR[mood]||CHOR.hadi);
+ return '[المقطع الأول]\n'+v.slice(0,4).join('\n')+'\n\n[الكورس]\n'+c.slice(0,4).join('\n')+
+        '\n\n[المقطع الثاني]\n'+v.slice(4,8).join('\n')+'\n\n[الكورس]\n'+c.slice(0,4).join('\n');
+}
+
+var VOWELS={'ا':'a','أ':'a','إ':'a','آ':'a','ى':'a','ة':'a','و':'u','ؤ':'u','ي':'i','ئ':'i'};
+var FRIC=['س','ش','ص','ث','ز','ف','ح','خ','ه'];
+function syllables(text){
+ var out=[];
+ var words=String(text||'').replace(/[\[\]]/g,' ').split(/[\s،.,!?؟\n\r]+/);
+ for(var w=0;w<words.length;w++){
+  var word=words[w]; if(!word) continue;
+  var i=0, guard=0;
+  while(i<word.length && guard++<40){
+   var cons=null, ch=word[i];
+   if(!VOWELS[ch]){ cons=ch; i++; }
+   var v='a';
+   if(i<word.length && VOWELS[word[i]]){ v=VOWELS[word[i]]; i++; }
+   else { v=(out.length%3===0)?'a':(out.length%3===1?'i':'u'); }
+   out.push({c:cons, v:v});
+  }
+  out.push(null);
+ }
+ return out;
+}
+
+var FORMANTS={a:[730,1180,2600],i:[300,2200,3000],u:[350,700,2400],e:[520,1800,2500],o:[460,900,2400]};
+
+function makeImpulse(ctx,rng,sec,decay){var len=Math.max(1,Math.floor(ctx.sampleRate*sec));var b=ctx.createBuffer(2,len,ctx.sampleRate);
+ for(var c=0;c<2;c++){var d=b.getChannelData(c);for(var i=0;i<len;i++)d[i]=(rng()*2-1)*Math.pow(1-i/len,decay);}return b;}
+function makeNoise(ctx,rng,sec){var len=Math.max(1,Math.floor(ctx.sampleRate*sec));var b=ctx.createBuffer(1,len,ctx.sampleRate);
+ var d=b.getChannelData(0);for(var i=0;i<len;i++)d[i]=rng()*2-1;return b;}
+function driveCurve(a){var n=1024,c=new Float32Array(n),k=a*60;for(var i=0;i<n;i++){var x=i*2/n-1;c[i]=(1+k)*x/(1+k*Math.abs(x));}return c;}
+
+function renderSong(p){
+ var seedNum=(typeof p.seed==='number')?p.seed:hashStr(String(p.seed||'x'));
+ var rng=mulberry32(seedNum);
+ var st=STYLES[p.style]||STYLES.mahraganat, md=MOODS[p.mood]||MOODS.hadi;
+ var q=String(p.prompt||'').toLowerCase();
+ var bpmMul=md.bpm||1;
+ if(/سريع|fast|energ|حماس/.test(q)) bpmMul*=1.06;
+ if(/بطي|هادي|هادئ|slow|calm|chill/.test(q)) bpmMul*=0.93;
+ var bpm=clamp(Math.round(st.bpm*bpmMul),50,200), beat=60/bpm, barLen=beat*4;
+ var duration=clamp(Number(p.dur)||60,10,180);
+ var bars=Math.max(4,Math.ceil(duration/barLen));
+ var cands=st.scales.filter(function(s){return !md.scales||md.scales.indexOf(s)>=0;});
+ if(!cands.length) cands=st.scales.slice();
+ var scaleName=pick(rng,cands), scale=SCALES[scaleName];
+ var root=st.root+(md.rootShift||0)+pick(rng,[0,0,0,2,-2]);
+ var prog=pick(rng,st.progs).slice();
+ var Ctx=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+ var ctx=new Ctx(2,Math.ceil(duration*SR),SR);
+
+ var outGain=ctx.createGain(); outGain.gain.value=.9;
+ var comp=ctx.createDynamicsCompressor();
+ comp.threshold.value=-16; comp.knee.value=14; comp.ratio.value=3.2; comp.attack.value=.004; comp.release.value=.22;
+ outGain.connect(comp); comp.connect(ctx.destination);
+ var conv=ctx.createConvolver(); conv.buffer=makeImpulse(ctx,rng,2.2,2.6);
+ var wet=ctx.createGain(); wet.gain.value=.3; conv.connect(wet); wet.connect(outGain);
+ var noiseBuf=makeNoise(ctx,rng,1.2);
+
+ function bus(level,verb){var g=ctx.createGain();g.gain.value=level;g.connect(outGain);
+  if(verb>0){var s=ctx.createGain();s.gain.value=verb;g.connect(s);s.connect(conv);}return g;}
+ var bDrums=bus(.9*clamp(md.vel+.15,.4,1.15),.1);
+ var bBass=bus(.95,.05);
+ var bPad=bus(.3*st.padLevel*(md.pad||1),.55);
+ var bKeys=bus(.34,.35);
+ var bVox=bus(.85,.25);
+ var bright=clamp(1+(md.bright||0),.4,1.6);
+
+ function kick(t,vel){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+  o.frequency.setValueAtTime(155,t);o.frequency.exponentialRampToValueAtTime(44,t+.1);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vel,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+.36);
+  o.connect(g);g.connect(bDrums);o.start(t);o.stop(t+.42);}
+ function snare(t,vel){var n=ctx.createBufferSource();n.buffer=noiseBuf;
+  var bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1900*bright;bp.Q.value=.85;
+  var g=ctx.createGain();g.gain.setValueAtTime(vel*.6,t);g.gain.exponentialRampToValueAtTime(.0008,t+.19);
+  n.connect(bp);bp.connect(g);g.connect(bDrums);n.start(t);n.stop(t+.24);
+  var o=ctx.createOscillator(),g2=ctx.createGain();o.type='triangle';
+  o.frequency.setValueAtTime(195,t);o.frequency.exponentialRampToValueAtTime(140,t+.09);
+  g2.gain.setValueAtTime(vel*.3,t);g2.gain.exponentialRampToValueAtTime(.0008,t+.13);
+  o.connect(g2);g2.connect(bDrums);o.start(t);o.stop(t+.16);}
+ function hat(t,vel,open){var n=ctx.createBufferSource();n.buffer=noiseBuf;
+  var hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=7200;
+  var g=ctx.createGain();var d=open?.24:.045;
+  g.gain.setValueAtTime(vel*.28,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);
+  n.connect(hp);hp.connect(g);g.connect(bDrums);n.start(t);n.stop(t+d+.02);}
+ function clap(t,vel){for(var i=0;i<3;i++){var n=ctx.createBufferSource();n.buffer=noiseBuf;
+  var bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1500;bp.Q.value=1.6;
+  var g=ctx.createGain();var tt=t+i*.012;
+  g.gain.setValueAtTime(vel*.32,tt);g.gain.exponentialRampToValueAtTime(.0008,tt+.11);
+  n.connect(bp);bp.connect(g);g.connect(bDrums);n.start(tt);n.stop(tt+.14);}}
+ function crash(t,vel){var n=ctx.createBufferSource();n.buffer=noiseBuf;
+  var hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=4200;
+  var g=ctx.createGain();g.gain.setValueAtTime(vel*.26,t);g.gain.exponentialRampToValueAtTime(.0006,t+1.1);
+  n.connect(hp);hp.connect(g);g.connect(bDrums);n.start(t);n.stop(t+1.2);}
+ function timpani(t,freq,vel){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+  o.frequency.setValueAtTime(freq*1.6,t);o.frequency.exponentialRampToValueAtTime(freq,t+.06);
+  g.gain.setValueAtTime(vel*.8,t);g.gain.exponentialRampToValueAtTime(.0008,t+.85);
+  o.connect(g);g.connect(bDrums);o.start(t);o.stop(t+.9);}
+ function bass(t,freq,dur,vel){var o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  o.type=st.bassWave;o.frequency.setValueAtTime(freq,t);
+  f.type='lowpass';f.frequency.setValueAtTime(st.bassCut*bright,t);f.Q.value=5;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vel*.55,t+.014);
+  g.gain.linearRampToValueAtTime(vel*.42,t+Math.min(dur*.5,.25));
+  g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  o.connect(f);f.connect(g);g.connect(bBass);o.start(t);o.stop(t+dur+.02);
+  var sub=ctx.createOscillator(),sg=ctx.createGain();sub.type='sine';sub.frequency.setValueAtTime(freq/2,t);
+  sg.gain.setValueAtTime(vel*.2,t);sg.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  sub.connect(sg);sg.connect(bBass);sub.start(t);sub.stop(t+dur+.02);}
+ function pad(t,freqs,dur,vel){freqs.forEach(function(fr){for(var d=-1;d<=1;d+=2){
+  var o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+  o.type='sawtooth';o.frequency.setValueAtTime(fr,t);o.detune.setValueAtTime(d*7,t);
+  f.type='lowpass';f.frequency.setValueAtTime(900+700*bright,t);f.Q.value=.7;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vel*.16,t+Math.min(.9,dur*.4));
+  g.gain.setValueAtTime(vel*.16,t+dur*.8);g.gain.exponentialRampToValueAtTime(.0006,t+dur+.5);
+  o.connect(f);f.connect(g);g.connect(bPad);o.start(t);o.stop(t+dur+.55);}});}
+ function keys(t,freq,dur,vel){var o1=ctx.createOscillator(),g1=ctx.createGain();
+  o1.type='triangle';o1.frequency.setValueAtTime(freq,t);
+  g1.gain.setValueAtTime(.0001,t);g1.gain.linearRampToValueAtTime(vel*.4,t+.008);
+  g1.gain.exponentialRampToValueAtTime(.0006,t+Math.max(.35,dur));
+  o1.connect(g1);g1.connect(bKeys);o1.start(t);o1.stop(t+Math.max(.4,dur)+.05);}
+ function guitar(t,freq,dur,vel){var sh=ctx.createWaveShaper();sh.curve=driveCurve(st.drive||.4);sh.oversample='2x';
+  var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=3200*bright;
+  var g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vel*.28,t+.01);
+  g.gain.linearRampToValueAtTime(vel*.2,t+Math.min(dur*.6,.4));g.gain.exponentialRampToValueAtTime(.0006,t+dur);
+  sh.connect(f);f.connect(g);g.connect(bPad);
+  [freq,freq*Math.pow(2,7/12)].forEach(function(fr){var o=ctx.createOscillator();o.type='sawtooth';
+   o.frequency.setValueAtTime(fr,t);o.connect(sh);o.start(t);o.stop(t+dur+.02);});}
+ function vinyl(t,dur){var n=ctx.createBufferSource();n.buffer=noiseBuf;n.loop=true;
+  var hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=1400;
+  var g=ctx.createGain();g.gain.value=.013;n.connect(hp);hp.connect(g);g.connect(outGain);n.start(t);n.stop(t+dur);}
+
+ function voice(t,freq,dur,vowel,cons,vel){
+  var f=FORMANTS[vowel]||FORMANTS.a;
+  var src=ctx.createOscillator();src.type='sawtooth';src.frequency.setValueAtTime(freq,t);
+  var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.4;lg.gain.value=freq*.012;
+  lfo.connect(lg);lg.connect(src.frequency);lfo.start(t);lfo.stop(t+dur+.1);
+  var outG=ctx.createGain();
+  outG.gain.setValueAtTime(.0001,t);
+  outG.gain.linearRampToValueAtTime(vel*.55,t+.04);
+  outG.gain.setValueAtTime(vel*.55,t+Math.max(.06,dur*.7));
+  outG.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  outG.connect(bVox);
+  for(var k=0;k<3;k++){
+   var bp=ctx.createBiquadFilter();bp.type='bandpass';
+   bp.frequency.setValueAtTime(f[k]*(.96+.08*rng()),t);
+   bp.Q.value=(k===0?6:9);
+   var g=ctx.createGain();g.gain.value=(k===0?1.1:.6);
+   src.connect(bp);bp.connect(g);g.connect(outG);
+  }
+  src.start(t);src.stop(t+dur+.05);
+  if(cons&&FRIC.indexOf(cons)>=0){
+   var n=ctx.createBufferSource();n.buffer=noiseBuf;
+   var hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=3600;
+   var g2=ctx.createGain();g2.gain.setValueAtTime(vel*.14,t);g2.gain.exponentialRampToValueAtTime(.0005,t+.055);
+   n.connect(hp);hp.connect(g2);g2.connect(bVox);n.start(t);n.stop(t+.07);
+  }
+ }
+
+ var syl = p.vocals ? syllables(p.lyrics) : [];
+ var si = 0;
+ var step=beat/4, swing=st.swing||0, introBars=2;
+
+ for(var b=0;b<bars;b++){
+  var t0=b*barLen, deg=prog[b%prog.length];
+  var isIntro=b<introBars, isOutro=(b>=bars-1), full=!isIntro;
+  var chordDegs=st.type==='7'?[0,2,4,6]:(st.type==='power'?[0,4]:[0,2,4]);
+  var freqs=chordDegs.map(function(o){return midiToFreq(degToMidi(root+24,scale,deg+o));});
+  pad(t0,freqs,barLen*(isIntro?1.05:.95),isIntro?.9:.75);
+  if(st.type==='power'&&!isIntro) guitar(t0,midiToFreq(degToMidi(root+12,scale,deg)),barLen*.92,.85);
+  if(st.arp&&(st.keys||st.label==='لوفاي'||st.label==='بيانو هادي')){
+   var arp=freqs.concat([midiToFreq(degToMidi(root+24,scale,deg+2))]);
+   for(var a=0;a<8;a++) keys(t0+a*(barLen/8),arp[a%arp.length],barLen/4,isIntro?.5:.42);
+  }
+  if(full){
+   var br=midiToFreq(degToMidi(root,scale,deg)), fifth=midiToFreq(degToMidi(root,scale,deg+4));
+   var pat=st.label==='مهرجانات'?[1,1,0,1,0,1,1,0]:st.label==='روك'?[1,1,1,1,1,1,1,1]:
+           st.label==='طرب'?[1,0,0,0,1,0,0,0]:st.label==='سينمائي'?[1,0,0,0,0,0,0,0]:[1,0,1,0,1,0,1,0];
+   for(var i2=0;i2<8;i2++){ if(!pat[i2]) continue;
+    var bf=(i2===5&&rng()<.4)?fifth:br;
+    bass(t0+i2*(barLen/8),bf,barLen/8*.9,.9); }
+  }
+  if(full&&!isOutro){
+   var dp=st.drums;
+   for(var s=0;s<16;s++){
+    var ts=t0+s*step+((s%2)?swing*step:0);
+    if(dp.kick.charAt(s)==='x') kick(ts,s%4===0?1:.78);
+    if(dp.snare.charAt(s)==='x') snare(ts,.85);
+    if(dp.hat.charAt(s)==='x') hat(ts,(s%4===2)?.75:.5,s===14&&b%4===3);
+   }
+   if(b%4===0) clap(t0,.5);
+   if(b===introBars) crash(t0,.8);
+   if(st.orch&&b%4===2) timpani(t0,midiToFreq(degToMidi(root,scale,deg)),.9);
+  }
+  if(isOutro){ kick(t0,.9); crash(t0,.7); }
+
+  if(p.vocals && b>=introBars && !isOutro && syl.length){
+   var rh=pick(rng,RHYTHMS), pos=0, cur=2+Math.floor(rng()*3);
+   for(var k2=0;k2<rh.length;k2++){
+    var d=rh[k2];
+    var sy=syl[si % syl.length];
+    if(sy===null){ si++; continue; }
+    si++;
+    cur=clamp(cur+pick(rng,[-2,-1,0,1,1,2]),-1,8);
+    var mt=t0+pos*step;
+    var mf=midiToFreq(degToMidi(root+24,scale,cur));
+    voice(mt,mf,Math.max(.12,d*step*.92),sy.v,sy.c,.85);
+    pos+=d;
+   }
+  }
+ }
+ if(st.vinyl) vinyl(0,duration);
+ outGain.gain.setValueAtTime(.9,Math.max(0,duration-2.2));
+ outGain.gain.linearRampToValueAtTime(.0001,duration-.03);
+
+ return ctx.startRendering().then(function(buffer){
+  normalize(buffer,.92);
+  return {buffer:buffer,meta:{bpm:bpm,key:SCALE_LABEL[scaleName]||scaleName,scale:scaleName,bars:bars,
+   style:st.label,mood:md.label}};
+ });
+}
+
+function normalize(buffer,target){
+ var peak=0,c,i;
+ for(c=0;c<buffer.numberOfChannels;c++){var d=buffer.getChannelData(c);for(i=0;i<d.length;i++){var a=Math.abs(d[i]);if(a>peak)peak=a;}}
+ if(peak>.0001){var g=target/peak;
+  for(c=0;c<buffer.numberOfChannels;c++){var dd=buffer.getChannelData(c);for(i=0;i<dd.length;i++)dd[i]*=g;}}
+ return peak;
+}
+function peaksOf(buffer,n){
+ var d=buffer.getChannelData(0),stepN=Math.max(1,Math.floor(d.length/n)),out=new Float32Array(n);
+ for(var i=0;i<n;i++){var mx=0,s=i*stepN,e=Math.min(d.length,s+stepN);
+  for(var j=s;j<e;j++){var a=Math.abs(d[j]);if(a>mx)mx=a;}out[i]=mx;}
+ return out;
+}
+function encodeWAV(buffer){
+ var numCh=buffer.numberOfChannels,len=buffer.length,sr=buffer.sampleRate;
+ var block=numCh*2,dataSize=len*block,ab=new ArrayBuffer(44+dataSize),v=new DataView(ab);
+ function str(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+ str(0,'RIFF');v.setUint32(4,36+dataSize,true);str(8,'WAVE');str(12,'fmt ');
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,numCh,true);
+ v.setUint32(24,sr,true);v.setUint32(28,sr*block,true);v.setUint16(32,block,true);v.setUint16(34,16,true);
+ str(36,'data');v.setUint32(40,dataSize,true);
+ var ch=[];for(var c=0;c<numCh;c++)ch.push(buffer.getChannelData(c));
+ var off=44;
+ for(var i=0;i<len;i++){for(var k=0;k<numCh;k++){var s=Math.max(-1,Math.min(1,ch[k][i]));
+  v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);off+=2;}}
+ return ab;
+}
+
+/* ---------- الموديل (ACE-Step على Hugging Face) ---------- */
+var MODEL_SPACE='dagii-ace-step-v1-5.hf.space';
+
+function callModel(o){
+ return new Promise(function(resolve,reject){
+  var base='https://'+MODEL_SPACE;
+  var sh='ms'+Math.random().toString(36).slice(2,12);
+  fetch(base+'/gradio_api/config').then(function(r){return r.json();}).then(function(cfg){
+   var idx=-1,dep=null;
+   (cfg.dependencies||[]).forEach(function(d,i){ if(d.api_name==='generation_wrapper'){idx=i;dep=d;} });
+   if(!dep) throw new Error('no-endpoint');
+   var comps={}; (cfg.components||[]).forEach(function(c){comps[c.id]=c;});
+   var data=dep.inputs.map(function(cid){
+    var c=comps[cid]; if(!c) return null;
+    if(c.type==='state') return null;
+    var lab=(c.props&&c.props.label)||'';
+    var val=(c.props&&c.props.value!==undefined)?c.props.value:null;
+    if(lab==='Prompt') return o.caption;
+    if(lab==='Lyrics') return o.lyrics;
+    if(lab==='Vocal Language') return 'ar';
+    if(lab==='Audio Duration (seconds)') return o.dur;
+    if(lab==='batch size') return 1;
+    if(lab==='generation_mode') return 'custom';
+    if(lab==='Audio Format') return 'mp3';
+    if(lab==='DiT Inference Steps') return 8;
+    if(lab==='Seed') return '-1';
+    if(lab==='Random Seed') return true;
+    return val;
+   });
+   return fetch(base+'/gradio_api/queue/join',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({data:data,fn_index:idx,trigger_id:null,session_hash:sh})})
+    .then(function(r){ if(!r.ok) throw new Error('queue-'+r.status);
+     return new Promise(function(res2,rej2){
+      var es=new EventSource(base+'/gradio_api/queue/data?session_hash='+sh);
+      var done=false;
+      var timer=setTimeout(function(){ if(!done){done=true;es.close();rej2(new Error('timeout'));} },o.timeout||150000);
+      es.onmessage=function(ev){
+       var m; try{m=JSON.parse(ev.data);}catch(e){return;}
+       if(m.msg==='process_completed'){
+        done=true;clearTimeout(timer);es.close();
+        if(m.success===false||!m.output||m.output.error){rej2(new Error(String((m.output&&m.output.error)||'model-error')));return;}
+        var f=(m.output.data||[]).filter(function(x){return x&&x.url;})[0];
+        if(!f){rej2(new Error('no-audio'));return;}
+        var u=f.url.charAt(0)==='/'?base+f.url:f.url;
+        res2(u);
+       } else if(m.msg==='close_stream'){ if(!done){done=true;clearTimeout(timer);es.close();rej2(new Error('closed'));} }
+      };
+      es.onerror=function(){ if(!done){done=true;clearTimeout(timer);es.close();rej2(new Error('stream-error'));} };
+     });
+    });
+  }).then(resolve).catch(reject);
+ });
+}
+
+/* ---------- الحالة ---------- */
+var state={style:'mahraganat',mood:'hamasi',dur:60,current:null,playing:false,source:null,
+ liveCtx:null,raf:0,startedAt:0,playDur:0,audioEl:null};
+
+function getCtx(){ if(!state.liveCtx){var AC=window.AudioContext||window.webkitAudioContext;state.liveCtx=new AC();} return state.liveCtx; }
+function setStatus(m,err){var el=$('#status');el.textContent=m||'';el.className='status'+(err?' err':'');}
+
+function drawWave(){
+ var cv=$('#wave'),dpr=window.devicePixelRatio||1,w=cv.clientWidth||300,h=cv.clientHeight||92;
+ if(cv.width!==Math.floor(w*dpr)||cv.height!==Math.floor(h*dpr)){cv.width=Math.floor(w*dpr);cv.height=Math.floor(h*dpr);}
+ var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ if(!state.current||!state.current.peaks) return;
+ var pk=state.current.peaks,n=pk.length,prog=0;
+ if(state.playing&&state.liveCtx) prog=(state.liveCtx.currentTime-state.startedAt)/state.playDur;
+ prog=clamp(prog,0,1);
+ var bw=w/n;
+ for(var i=0;i<n;i++){
+  var amp=Math.max(.02,pk[i]),bh=amp*(h*.86),x=w-(i+1)*bw;
+  g.fillStyle=(i/n)<=prog?'rgba(255,90,170,.95)':'rgba(139,120,255,.45)';
+  g.fillRect(x+bw*.15,(h-bh)/2,Math.max(1,bw*.7),bh);
+ }
+}
+function tick(){
+ if(!state.playing){drawWave();return;}
+ var t=state.liveCtx.currentTime-state.startedAt;
+ $('#tNow').textContent=fmt(Math.min(t,state.playDur));
+ drawWave();state.raf=requestAnimationFrame(tick);
+}
+function stopPlay(){
+ if(state.source){try{state.source.onended=null;state.source.stop();}catch(e){} state.source=null;}
+ state.playing=false; if(state.raf)cancelAnimationFrame(state.raf); state.raf=0;
+ $('#playBtn').textContent='▶'; $('#tNow').textContent='0:00'; drawWave();
+}
+function playBuffer(buffer,dur){
+ stopPlay();
+ var ctx=getCtx(); if(ctx.state==='suspended') ctx.resume();
+ var src=ctx.createBufferSource(); src.buffer=buffer;
+ var g=ctx.createGain(); g.gain.value=.9;
+ src.connect(g); g.connect(ctx.destination);
+ var self=src;
+ src.onended=function(){ if(state.source===self){ state.playing=false; state.source=null;
+  $('#playBtn').textContent='▶'; $('#tNow').textContent=fmt(state.playDur); drawWave(); } };
+ state.source=src; state.startedAt=ctx.currentTime; state.playDur=dur||buffer.duration;
+ state.playing=true; $('#playBtn').textContent='❚❚'; src.start(); tick();
+}
+
+function loadRemote(url){
+ return fetch(url).then(function(r){ if(!r.ok) throw new Error('file-'+r.status); return r.blob(); })
+ .then(function(blob){
+  return blob.arrayBuffer().then(function(ab){
+   return new Promise(function(res,rej){
+    var ctx=getCtx();
+    ctx.decodeAudioData(ab,function(buf){res({buffer:buf,blob:blob});},function(){rej(new Error('decode'));});
+   });
+  });
+ });
+}
+
+function showResult(res,params,source){
+ var name=(source==='model'?'🎤 ':'🎛 ')+STYLES[params.style].label+' · '+MOODS[params.mood].label;
+ state.current={buffer:res.buffer,peaks:peaksOf(res.buffer,220),name:name,params:params,
+  blob:res.blob||null,source:source,meta:res.meta||{}};
+ $('#outCard').hidden=false;
+ $('#songTitle').textContent=name;
+ var bits=[];
+ if(res.meta&&res.meta.bpm) bits.push(res.meta.bpm+' BPM');
+ if(res.meta&&res.meta.key) bits.push('مقام '+res.meta.key);
+ bits.push(fmt(res.buffer.duration));
+ bits.push(source==='model'?'غنا من الموديل':'من المتصفح');
+ $('#songMeta').textContent=bits.join(' · ');
+ $('#tDur').textContent=fmt(res.buffer.duration);
+ $('#tNow').textContent='0:00';
+ drawWave();
+ $('#outCard').scrollIntoView({behavior:'smooth',block:'center'});
+ playBuffer(res.buffer,res.buffer.duration);
+ saveSong({id:'S'+params.seed,name:name,dateText:new Date().toLocaleDateString('ar-EG',{day:'2-digit',month:'short'}),
+  dur:Math.round(res.buffer.duration),params:params,source:source,url:state.current.blob?null:null});
+}
+
+function localRender(params){
+ setStatus('بعمل الموسيقى والغنا في المتصفح...');
+ var t0=Date.now();
+ return renderSong(params).then(function(res){
+  showResult(res,params,'local');
+  setStatus('خلصت في '+((Date.now()-t0)/1000).toFixed(1)+' ثانية');
+  $('#genBtn').disabled=false;
+ }).catch(function(e){ setStatus('حصلت مشكلة: '+e.message,true); $('#genBtn').disabled=false; });
+}
+
+function makeSong(){
+ var lyrics=$('#lyrics').value.trim();
+ var instOnly=$('#instOnly').checked;
+ var params={seed:Math.floor(Math.random()*1e9),style:state.style,mood:state.mood,dur:state.dur,
+  prompt:lyrics,lyrics:lyrics,vocals:!instOnly};
+ var btn=$('#genBtn'); btn.disabled=true;
+ var ctx=getCtx(); if(ctx.state==='suspended') ctx.resume();
+ if(instOnly||!lyrics) return localRender(params);
+ setStatus('بجرب الموديل الأول... (لو مش متاح هعملها من المتصفح)');
+ return callModel({caption:STYLES[state.style].caption,lyrics:lyrics,dur:state.dur,timeout:120000})
+  .then(function(url){ return loadRemote(url); })
+  .then(function(res){
+   showResult(res,params,'model');
+   setStatus('الأغنية جاهزة — غنا من الموديل');
+   btn.disabled=false;
+  })
+  .catch(function(err){
+   setStatus('الموديل مش متاح دلوقتي — بعملها من المتصفح');
+   return localRender(params);
+  });
+}
+
+function saveSong(entry){
+ var list=loadSongs(); list.unshift(entry); list=list.slice(0,20);
+ try{localStorage.setItem('musicStudioSongs',JSON.stringify(list));}catch(e){}
+ renderSongs();
+}
+function loadSongs(){
+ try{var raw=localStorage.getItem('musicStudioSongs');var a=raw?JSON.parse(raw):[];return Array.isArray(a)?a:[];}catch(e){return [];}
+}
+function renderSongs(){
+ var list=loadSongs(),box=$('#songsList'); box.innerHTML='';
+ $('#songsCount').textContent=list.length?list.length+' أغنية':'';
+ if(!list.length){var e=document.createElement('div');e.className='empty';
+  e.textContent='لسه مفيش أغاني — اكتب كلام ودوس «اعمل الأغنية».';box.appendChild(e);return;}
+ list.forEach(function(s){
+  var row=document.createElement('div'); row.className='song';
+  var nm=document.createElement('div'); nm.className='nm';
+  var b=document.createElement('b'); b.textContent=s.name;
+  var sp=document.createElement('span'); sp.textContent=s.dateText+' · '+s.dur+' ثانية';
+  nm.appendChild(b); nm.appendChild(sp);
+  var pl=document.createElement('button'); pl.className='mini'; pl.textContent='▶';
+  pl.onclick=function(){
+   setStatus('بجهز الأغنية...');
+   renderSong(s.params).then(function(res){
+    setStatus(''); showResult(res,s.params,'local');
+   }).catch(function(e){setStatus('حصلت مشكلة: '+e.message,true);});
+  };
+  var del=document.createElement('button'); del.className='mini'; del.textContent='✕';
+  del.onclick=function(){
+   var l=loadSongs().filter(function(x){return x.id!==s.id;});
+   try{localStorage.setItem('musicStudioSongs',JSON.stringify(l));}catch(e){}
+   renderSongs();
+  };
+  row.appendChild(pl); row.appendChild(nm); row.appendChild(del); box.appendChild(row);
+ });
+}
+
+function download(){
+ if(!state.current) return;
+ var a=document.createElement('a');
+ if(state.current.blob){
+  var u=URL.createObjectURL(state.current.blob);
+  a.href=u; a.download='music-studio-'+Date.now()+'.mp3';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1500);
+  return;
+ }
+ var ab=encodeWAV(state.current.buffer);
+ var blob=new Blob([ab],{type:'audio/wav'});
+ var url=URL.createObjectURL(blob);
+ a.href=url; a.download='music-studio-'+Date.now()+'.wav';
+ document.body.appendChild(a); a.click();
+ setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1500);
+}
+
+function buildChips(){
+ var sb=$('#styles');
+ Object.keys(STYLES).forEach(function(k){
+  var b=document.createElement('button');
+  b.className='chip'+(k===state.style?' on':''); b.textContent=STYLES[k].label; b.dataset.k=k;
+  b.onclick=function(){state.style=k;Array.prototype.forEach.call(sb.children,function(c){c.classList.toggle('on',c.dataset.k===k);});};
+  sb.appendChild(b);
+ });
+ var mb=$('#moods');
+ Object.keys(MOODS).forEach(function(k){
+  var b=document.createElement('button');
+  b.className='chip'+(k===state.mood?' on':''); b.textContent=MOODS[k].label; b.dataset.k=k;
+  b.onclick=function(){state.mood=k;Array.prototype.forEach.call(mb.children,function(c){c.classList.toggle('on',c.dataset.k===k);});};
+  mb.appendChild(b);
+ });
+ var db=$('#durs');
+ [30,60,90].forEach(function(d){
+  var b=document.createElement('button');
+  b.className='chip'+(d===state.dur?' on':''); b.textContent=d+' ثانية'; b.dataset.k=d;
+  b.onclick=function(){state.dur=d;Array.prototype.forEach.call(db.children,function(c){c.classList.toggle('on',Number(c.dataset.k)===d);});};
+  db.appendChild(b);
+ });
+}
+
+function init(){
+ buildChips();
+ renderSongs();
+ $('#genBtn').onclick=makeSong;
+ $('#againBtn').onclick=makeSong;
+ $('#dlBtn').onclick=download;
+ $('#suggBtn').onclick=function(){
+  $('#lyrics').value=suggestLyrics(state.style,state.mood,Math.floor(Math.random()*1e6));
+  setStatus('الكلام جاهز — عدّل عليه زي ما تحب');
+ };
+ $('#playBtn').onclick=function(){
+  if(!state.current) return;
+  if(state.playing){stopPlay();return;}
+  playBuffer(state.current.buffer,state.current.buffer.duration);
+ };
+ window.addEventListener('resize',drawWave);
+ drawWave();
+ if(!$('#lyrics').value) $('#lyrics').value=suggestLyrics(state.style,state.mood,7);
+}
+
+window.__renderSong=renderSong;
+window.__encodeWAV=encodeWAV;
+window.__selftest=function(style,mood,dur,vocals){
+ var p={seed:424242,style:style||'mahraganat',mood:mood||'hamasi',dur:dur||20,
+  prompt:'',lyrics:'الشارع واقف والصحاب معايا\nالطبلة شغالة والدنيا معايا',vocals:vocals!==false};
+ var t0=performance.now();
+ return renderSong(p).then(function(res){
+  var d=res.buffer.getChannelData(0),peak=0,sum=0;
+  for(var i=0;i<d.length;i++){var a=Math.abs(d[i]);if(a>peak)peak=a;sum+=a*a;}
+  var wav=encodeWAV(res.buffer);
+  return {style:p.style,vocals:p.vocals,duration:Math.round(res.buffer.duration*100)/100,
+   peak:Math.round(peak*1000)/1000,rms:Math.round(Math.sqrt(sum/d.length)*1000)/1000,
+   wavBytes:wav.byteLength,ms:Math.round(performance.now()-t0),meta:res.meta};
+ });
+};
+
+init();
+})();
+</script>
+</body>
+</html>
