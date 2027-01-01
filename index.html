@@ -260,7 +260,7 @@ function renderSong(p){
  var bBass=bus(.95,.05);
  var bPad=bus(.3*st.padLevel*(md.pad||1),.55);
  var bKeys=bus(.34,.35);
- var bVox=bus(.85,.25);
+ var bVox=bus(1.9,.3);
  var bright=clamp(1+(md.bright||0),.4,1.6);
 
  function kick(t,vel){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
@@ -326,17 +326,28 @@ function renderSong(p){
   var hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=1400;
   var g=ctx.createGain();g.gain.value=.013;n.connect(hp);hp.connect(g);g.connect(outGain);n.start(t);n.stop(t+dur);}
 
+ var STOPS=['ب','ت','ط','ك','ق','د','ض','ج','ء'];
  function voice(t,freq,dur,vowel,cons,vel){
   var f=FORMANTS[vowel]||FORMANTS.a;
+  var gap=(cons&&STOPS.indexOf(cons)>=0)?.03:0;
+  t=t+gap;
   var src=ctx.createOscillator();src.type='sawtooth';src.frequency.setValueAtTime(freq,t);
   var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.4;lg.gain.value=freq*.012;
   lfo.connect(lg);lg.connect(src.frequency);lfo.start(t);lfo.stop(t+dur+.1);
   var outG=ctx.createGain();
   outG.gain.setValueAtTime(.0001,t);
-  outG.gain.linearRampToValueAtTime(vel*.55,t+.04);
-  outG.gain.setValueAtTime(vel*.55,t+Math.max(.06,dur*.7));
+  outG.gain.linearRampToValueAtTime(vel*.8,t+.04);
+  outG.gain.setValueAtTime(vel*.8,t+Math.max(.06,dur*.7));
   outG.gain.exponentialRampToValueAtTime(.0008,t+dur);
   outG.connect(bVox);
+  var nz=ctx.createBufferSource();nz.buffer=noiseBuf;
+  var nzF=ctx.createBiquadFilter();nzF.type='bandpass';nzF.frequency.value=1900;nzF.Q.value=.7;
+  var nzG=ctx.createGain();
+  nzG.gain.setValueAtTime(.0001,t);
+  nzG.gain.linearRampToValueAtTime(vel*.06,t+.05);
+  nzG.gain.exponentialRampToValueAtTime(.0005,t+dur);
+  nz.connect(nzF);nzF.connect(nzG);nzG.connect(outG);
+  nz.start(t);nz.stop(t+dur+.02);
   for(var k=0;k<3;k++){
    var bp=ctx.createBiquadFilter();bp.type='bandpass';
    bp.frequency.setValueAtTime(f[k]*(.96+.08*rng()),t);
